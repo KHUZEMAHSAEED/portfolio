@@ -37,8 +37,8 @@ export default function SelectedWork({ onOpenLightbox }) {
         <SectionHeading
           id="work-title"
           eyebrow="Selected work"
-          title="Production systems, not side projects"
-          lead="A few of the platforms I've designed and built — each one is live, used by real teams, and documented as a full case study."
+          title="Platforms built for real business problems"
+          lead="A few of the platforms I've designed and built, each documented as a full case study, with live links and source code where they're public."
           aside={
             <Link href="/projects" className="text-link">
               All {FEATURED_PROJECTS.length} case studies <IconArrowRight size={16} />
@@ -69,7 +69,7 @@ export default function SelectedWork({ onOpenLightbox }) {
                         width={1200}
                         height={750}
                         className="work-img"
-                        priority={idx === 0}
+                        preload={idx === 0}
                         sizes="(max-width: 860px) 100vw, (max-width: 1240px) 60vw, 720px"
                       />
                       {hasGallery && (
@@ -86,7 +86,7 @@ export default function SelectedWork({ onOpenLightbox }) {
                 <div className="work-body">
                   <p className="work-domain">{proj.domain}</p>
                   <h3 className="work-title">
-                    <Link href={`/projects#case-${proj.id}`}>{card.name || proj.title}</Link>
+                    <Link href={`/projects/${proj.id}`}>{card.name || proj.title}</Link>
                   </h3>
                   <p className="work-desc">{card.oneLiner || proj.shortDescription}</p>
                   {card.outcome && (

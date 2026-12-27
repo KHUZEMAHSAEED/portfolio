@@ -2,7 +2,7 @@
 
 **Project Name:** Khuzemah Saeed — High-Converting Engineering Portfolio  
 **Repository:** `portfolio`  
-**Framework:** Next.js 14.2.5 (App Router) + React 18  
+**Framework:** Next.js 16 (App Router) + React 19  
 **Styling Architecture:** Editorial-Tech Design System (Obsidian & Layered Charcoal, Controlled Lime Accents, Vanilla CSS Tokens)  
 **Last Updated:** October 2026  
 **Build Status:** Production Build Validated (`next build` — 0 errors, 122 kB First Load JS)
@@ -75,7 +75,7 @@ The homepage is organized into a strategic conversion sequence:
 | **Site Header** | `components/SiteHeader.jsx` | Sticky glass header with direct links to all sections, resume download, and quick contact button. |
 | **Hero** | `components/Hero.jsx` | Concise headline: *"I build software that connects complex business systems."* Paired with a focused real estate & AI pipeline architecture preview card. |
 | **Selected Work** | `components/SelectedWork.jsx` | Asymmetric editorial preview of the 4 flagship projects with business context, tech tags, and direct jump links to in-depth case studies. |
-| **Verified Impact** | `components/MetricsStrip.jsx` | Audited production metrics: 15k+ units synced, 50k+ SKUs managed, 300+ workforce records, 6+ years experience with clear context distinguishing capacity from verified results. |
+| **Verified Impact** | `components/MetricsStrip.jsx` | Audited production metrics: 15k+ units synced, 50k+ SKUs managed, 6+ years experience with clear context distinguishing capacity from verified results. |
 | **Case Studies** | `components/CaseStudies.jsx` | 6-part storytelling framework: Problem, Ownership, Technical Solution, Pipeline Workflow, Interactive Demos/Screenshots, and Outcomes & Constraints. |
 | **ZenaWalk Simulator** | `components/ZenaWalkVisual.jsx` | Interactive multilingual fallback simulator (IT, EN, FR, DE, ES), GPS walking route audio player, and Cloudflare R2 vs S3 cost analysis. |
 | **WiseMarket Visualizer** | `components/WiseMarketVisual.jsx` | Interactive 4-country regional warehouse blueprint, central Laravel event queue, Cin7 sync, and automated courier dispatch. |

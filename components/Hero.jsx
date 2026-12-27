@@ -59,7 +59,7 @@ export default function Hero({ onOpenContact }) {
           <div className="hero-identity">
             <div className="hero-portrait">
               {PROFILE.photo ? (
-                <Image src={PROFILE.photo} alt={PROFILE.name} width={240} height={240} priority />
+                <Image src={PROFILE.photo} alt={PROFILE.name} width={240} height={240} preload />
               ) : (
                 <span aria-hidden="true">{PROFILE.initials}</span>
               )}

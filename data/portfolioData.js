@@ -303,7 +303,7 @@ export const PROJECT_CARDS = {
   "uae-hrm": {
     name: "UAE HRM & WPS Payroll Platform",
     oneLiner: "Attendance, leave, loans and end-of-service calculations with one-click, Central Bank-compliant WPS SIF payroll files.",
-    outcome: "300+ employees on automated payroll",
+    outcome: "WPS SIF payroll files in one click",
   },
   "alkithab-academy": {
     name: "Al Kithab Academy — Headless Moodle Portal",
@@ -1098,7 +1098,7 @@ const ALL_PROJECTS = [
     solution:
       "Architected deterministic payroll engine calculating leaves, loans, and end-of-service benefits, generating WPS-format SIF files ready for bank upload.",
     metrics: [
-      { num: "300+", label: "Employees managed" },
+      { num: "5 modules", label: "Employees, attendance, leave, payslips & loans" },
       { num: "1-click", label: "WPS SIF file generation" },
       { num: "Automated", label: "Leave, loan & gratuity calculations" },
     ],
@@ -1426,43 +1426,43 @@ export const RECRUITER_KNOWLEDGE = [
     keywords: ["slowrise", "slow rise", "pizza", "subscription", "gifting", "noel brohner", "foodtech", "d2c", "woocommerce subscriptions"],
     answer:
       "Slow Rise Pizza Co. (slowrisepizza.com) is an artisan culinary masterclass and subscription platform engineered by Khuzemah. Built with PHP 8, custom WordPress/OceanWP architecture, and WooCommerce Subscriptions & Gifting, it specializes in recurring course bundle subscriptions ($100–$400) and an automated Subscription Gifting Engine with recipient email verification, personalized gifting notes, scheduled delivery, automated 3-way notification workflows (Recipient, Purchaser, Admin), and virtual live masterclass ticketing via The Events Calendar Pro.",
-    action: { label: "Inspect Slow Rise Pizza Case Study", href: "/projects#case-slowrise-pizza" },
+    action: { label: "Inspect Slow Rise Pizza Case Study", href: "/projects/slowrise-pizza" },
   },
   {
     keywords: ["alkithab", "alkithab academy", "moodle", "edtech", "lms", "learning portal", "zero-redirect", "quiz"],
     answer:
       "Al Kithab Academy is an enterprise EdTech platform and headless student learning portal engineered by Khuzemah. Built on Moodle 4.5.13+ (LTS) core and a custom plugin (local_alkithabportal), it enforces the strict 'Zero-Redirect In-Portal Sandbox' rule — students never see raw Moodle pages. Features an emerald & navy UI (#14B8A6, #0F2744), reverse-chronological attendance record books with teacher remarks, headless timed quiz modals with instant grading telemetry, 4-tier certificate approval workflows (Course Content, Assessment, Teacher Approval, Headmistress Approval), and automated Google Drive cloud backup synchronization.",
-    action: { label: "Inspect Al Kithab Academy Case Study", href: "/projects#case-alkithab-academy" },
+    action: { label: "Inspect Al Kithab Academy Case Study", href: "/projects/alkithab-academy" },
   },
   {
     keywords: ["reelly", "reelly luxe", "off-plan", "luxury", "sobha", "emaar", "binghatti", "omniyat"],
     answer:
       "Reelly Luxe is a luxury off-plan real estate platform and Bitrix24 CRM deal matching engine architected by Khuzemah. Built with React 19, TypeScript, and a Node.js/Express BFF gateway with masked key security, it integrates the Reelly API v2.0 with Bitrix24 CRM deals. Features an Obsidian & Gold design system, Leaflet Dark Matter map with gold coordinate pins, multi-currency engine (AED/USD/EUR/GBP), luxury Dossier payment plan schedules, and automated WhatsApp VIP client proposal dispatching directly into CRM deal timelines.",
-    action: { label: "Inspect Reelly Luxe Case Study", href: "/projects#case-reelly-luxe" },
+    action: { label: "Inspect Reelly Luxe Case Study", href: "/projects/reelly-luxe" },
   },
   {
     keywords: ["talentfilter", "ats", "resume", "screening", "python-scrapper", "hitl", "governance", "fastapi", "pymupdf"],
     answer:
       "TalentFilter AI is an enterprise ATS resume screening and candidate governance system architected by Khuzemah. Built with FastAPI (Python 3.13), Next.js 14 App Router, and PostgreSQL/SQLite, it features deterministic keyword/synonym matching, PyMuPDF extraction, explainable qualification scores with exact text evidence snippets, and mandatory human-in-the-loop review, with EEOC four-fifths bias monitoring built in.",
-    action: { label: "Inspect TalentFilter AI Case Study", href: "/projects#case-talentfilter-ai" },
+    action: { label: "Inspect TalentFilter AI Case Study", href: "/projects/talentfilter-ai" },
   },
   {
     keywords: ["hashmove", "hash-move", "parcel", "luggage", "traveler", "p2p", "delivery"],
     answer:
       "HashMove is a peer-to-peer parcel delivery directory connecting international travelers with spare luggage capacity to parcel senders. Architected by Khuzemah with custom PHP 8 OOP plugin (hash-move-core), automated route matching, AES-256 encrypted ID storage for CNIC/passport uploads, and zero-fee direct WhatsApp chat handoffs.",
-    action: { label: "Inspect HashMove Case Study", href: "/projects#case-hash-move" },
+    action: { label: "Inspect HashMove Case Study", href: "/projects/hash-move" },
   },
   {
     keywords: ["crediblock", "credipost", "wordpress plugin", "plugin", "scraper", "curation", "multisite", "ssrf"],
     answer:
       "CrediPost is a WordPress content-curation plugin Khuzemah originally built for Crediblock while at Rezaid, and later rebuilt from the ground up as v2.0. Editors paste a URL, get a clean version of the article or a responsive video embed, remove unwanted blocks with undo, and publish to the current site or any subsite in a Multisite network. The rewrite replaced a 1,000-line regex scraper with DOMDocument/XPath parsing, routes fetching through wp_safe_remote_get() to block SSRF, adds nonce and capability checks to every AJAX endpoint, sanitises saved content with wp_kses_post(), and supports PHP 7.4 to 8.3. The code is public on GitHub.",
-    action: { label: "Inspect CrediPost Case Study", href: "/projects#case-crediblock" },
+    action: { label: "Inspect CrediPost Case Study", href: "/projects/crediblock" },
   },
   {
     keywords: ["zenawalk", "genoa", "genova", "audio", "tour", "multilingual", "r2", "cms"],
     answer:
       "ZenaWalk is a full-stack digital walking tour platform for Genoa (Italy) engineered by Khuzemah. Key systems: Python (Flask) REST API with MySQL, Cloudflare R2 object storage via Boto3 (S3v4) for fast audio streaming, a centralized no-code CMS (/api/settings/public/), and 5-language localization (Italian, English, French, German, Spanish) with intelligent fallback to Italian.",
-    action: { label: "Inspect ZenaWalk Case Study", href: "/projects#case-zenawalk" },
+    action: { label: "Inspect ZenaWalk Case Study", href: "/projects/zenawalk" },
   },
   {
     keywords: ["stack", "technology", "technologies", "framework", "languages"],
@@ -1474,19 +1474,19 @@ export const RECRUITER_KNOWLEDGE = [
     keywords: ["real estate", "proptech", "property finder", "bayut", "dubai", "uae"],
     answer:
       "At Saabsoft, Khuzemah engineered multiple UAE/MENA real estate platforms handling 15,000+ units. He integrated Property Finder, Bayut, and Dubizzle for automated listing sync, built Bitrix24 CRM lead automation, and implemented Sudonum virtual numbers for lead tracking.",
-    action: { label: "Explore PropTech Case Study", href: "/projects#case-uae-proptech" },
+    action: { label: "Explore PropTech Case Study", href: "/projects/uae-proptech" },
   },
   {
     keywords: ["hrm", "payroll", "wps", "attendance", "leaves", "salary", "saabsoft"],
     answer:
       "At Saabsoft, Khuzemah architected a full UAE HRM & Payroll platform covering biometric attendance CSV ingestion, automated overtime and late deductions, multi-tier leave approval pipelines, employee loan reconciliations, and compliant 1-click UAE Central Bank Wages Protection System (WPS) SIF file generation.",
-    action: { label: "Inspect HRM Case Study", href: "/projects#case-uae-hrm" },
+    action: { label: "Inspect HRM Case Study", href: "/projects/uae-hrm" },
   },
   {
     keywords: ["ai", "chatbot", "llm", "intelligence", "gpt", "openai"],
     answer:
-      "Khuzemah builds operational AI systems that drive revenue. For UAE real estate, he built an AI conversational lead qualifier using Python and LLM APIs that captures budget, preferred property type, and investment readiness before routing clean leads directly into Bitrix24 CRM in under 30 seconds.",
-    action: { label: "Explore TalentFilter AI", href: "/projects#case-talentfilter-ai" },
+      "Khuzemah builds operational AI systems that drive revenue. For UAE real estate, he built an AI conversational lead qualifier using Python and LLM APIs that replies in under 30 seconds and captures budget, preferred property type, and investment readiness before routing clean leads directly into Bitrix24 CRM.",
+    action: { label: "Explore TalentFilter AI", href: "/projects/talentfilter-ai" },
   },
   {
     keywords: ["remote", "availability", "notice", "location", "timezone", "hire"],
@@ -1502,7 +1502,7 @@ export const RECRUITER_KNOWLEDGE = [
   {
     keywords: ["certifications", "certs", "certified", "claude academy", "anthropic", "credentials"],
     answer:
-      "Khuzemah holds 14 official certifications from Anthropic (Claude Academy), specializing in Backend & AI Engineering: Tool Use with the Messages API, Model Context Protocol (Advanced Topics & Foundations), Building with the Claude API, Cloud deployments on AWS Bedrock and Google Cloud Vertex AI, Claude Code in Action, and Enterprise AI deployment governance. All verified certificates can be viewed directly on his LinkedIn certifications page.",
+      "Khuzemah holds 14 official certifications from Anthropic (Claude Academy), specializing in Backend & AI Engineering: Tool Use with the Messages API, Model Context Protocol (Advanced Topics & Foundations), Building with the Claude API, Claude Code in Action, and Deploying Claude Enterprise with Confidence. All verified certificates can be viewed directly on his LinkedIn certifications page.",
     action: { label: "View Certifications on LinkedIn", href: "https://www.linkedin.com/in/khuzemah-saeed/details/certifications/" },
   },
   {

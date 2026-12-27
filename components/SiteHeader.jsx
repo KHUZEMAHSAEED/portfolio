@@ -55,7 +55,7 @@ export default function SiteHeader({ onOpenContact }) {
           ))}
           <Link
             href="/projects"
-            className={pathname === "/projects" ? "is-active" : ""}
+            className={pathname.startsWith("/projects") ? "is-active" : ""}
             onClick={() => setMenuOpen(false)}
           >
             All projects

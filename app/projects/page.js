@@ -103,10 +103,10 @@ export default function ProjectsPage() {
             </nav>
 
             <p className="eyebrow">Case studies</p>
-            <h1 className="archive-title">{FEATURED_PROJECTS.length} production systems, in detail</h1>
+            <h1 className="archive-title">{FEATURED_PROJECTS.length} projects, in detail</h1>
             <p className="section-lead">
               The problem, what I built, the stack and the measurable result for each project — with
-              real screenshots from the running systems.
+              screenshots from the systems themselves.
             </p>
 
             <div className="archive-toolbar">

@@ -3217,6 +3217,52 @@ ol {
   font-weight: 500;
 }
 
+.case-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.case-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 2px;
+}
+
+.case-page {
+  padding-top: 40px;
+}
+
+.case-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.case-pager a {
+  display: grid;
+  gap: 4px;
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.case-pager a:hover {
+  border-color: var(--ink-3);
+}
+
+.case-pager span {
+  font-size: 13.5px;
+  color: var(--ink-3);
+}
+
+.case-pager .is-next {
+  text-align: right;
+}
+
 .case-columns {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -3230,7 +3276,7 @@ ol {
   background: var(--surface-2);
 }
 
-.case-col h3 {
+.case-col :is(h2, h3) {
   margin-bottom: 10px;
   font-size: 15px;
   font-weight: 650;
@@ -3408,6 +3454,10 @@ ol {
 @media (max-width: 860px) {
   .case {
     padding: 28px 22px;
+  }
+
+  .case-pager {
+    grid-template-columns: 1fr;
   }
 
   .case-columns {

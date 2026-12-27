@@ -134,7 +134,7 @@ export default function LightboxModal({
               height={1000}
               className={`lightbox-img ${isLoaded ? "is-loaded" : ""}`}
               onLoad={() => setIsLoaded(true)}
-              priority
+              preload
               quality={90}
             />
           </div>
