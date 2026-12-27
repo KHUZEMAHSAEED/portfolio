@@ -79,6 +79,12 @@ export default function CaseStudy({ project: proj, currentTab = 0, onTabChange, 
           <Subheading>What I built</Subheading>
           <p>{proj.solution}</p>
         </div>
+        {proj.security && (
+          <div className="case-col case-col-wide">
+            <Subheading>Security</Subheading>
+            <p>{proj.security}</p>
+          </div>
+        )}
       </div>
 
       <ul className="case-metrics">

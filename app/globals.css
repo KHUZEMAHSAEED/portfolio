@@ -3276,6 +3276,10 @@ ol {
   background: var(--surface-2);
 }
 
+.case-col-wide {
+  grid-column: 1 / -1;
+}
+
 .case-col :is(h2, h3) {
   margin-bottom: 10px;
   font-size: 15px;

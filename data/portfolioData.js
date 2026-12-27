@@ -306,9 +306,9 @@ export const PROJECT_CARDS = {
     outcome: "WPS SIF payroll files in one click",
   },
   "alkithab-academy": {
-    name: "Al Kithab Academy — Headless Moodle Portal",
-    oneLiner: "Custom Moodle 4.5 plugin that gives students a clean portal for classes, quizzes and certificates without ever touching raw Moodle.",
-    outcome: "8 curricula, 4-step certificate approvals",
+    name: "Al Kithab Academy — Moodle-Based Academy Platform",
+    oneLiner: "Six role-based portals on Moodle that run an online academy: live classes, quizzes, certificates, fees, teacher pay, an e-book shop and the website.",
+    outcome: "Class links, attendance and recordings automated",
   },
   "wisemarket": {
     name: "WiseMarket — 4-Country Marketplace & Logistics",
@@ -849,22 +849,24 @@ const ALL_PROJECTS = [
     category: "edtech",
     domain: "EdTech & Headless LMS Engineering",
     role: "Full Stack Developer",
-    stack: "PHP 8+ · Moodle 4.5.13+ (LTS Core) · Custom Moodle Plugin (local_alkithabportal) · Vanilla JS (ES6+) · REST / AJAX · Mustache Templates · Google Drive Sync · Zoom / Google Meet API",
+    stack: "PHP 8+ · Moodle 4.5 LTS · MySQL · Vanilla JS (ES6+) · Mustache · Google Calendar / Meet / Drive APIs · YouTube API · WhatsApp Cloud API · Fathom API · PAYable",
     liveUrl: "https://alkithabacademy.com",
-    title: "Al Kithab Academy — Student Learning Portal Built on Moodle",
+    title: "Al Kithab Academy — Academy Management Platform Built on Moodle",
     shortDescription:
-      "Enterprise Islamic EdTech platform and custom student portal engineered on Moodle 4.5.13+ LTS core, enforcing the strict 'Zero-Redirect In-Portal Sandbox' rule with reverse-chronological record books, 4-tier certificate approvals, and headless timed quizzes.",
+      "Online Islamic academy run from one custom platform on Moodle: six role-based portals, automated Google Meet classes, fees and teacher pay, certificates, an e-book shop and a visual website editor.",
     summary:
-      "Enterprise Islamic EdTech platform and custom student portal (`local_alkithabportal`) engineered on Moodle 4.5.13+ (LTS). Enforces a strict 'Zero-Redirect In-Portal Sandbox' rule — students never encounter raw Moodle backend interfaces. The whole student journey runs within an emerald/mint (#14B8A6) and dark navy (#0F2744) portal interface featuring dynamic course curricula, reverse-chronological attendance record books with teacher remarks, headless quiz runners, multi-tier certificate approvals, and automated cloud backup synchronization.",
+      "Complete operating platform for an online Islamic academy, built as a set of custom plugins on Moodle 4.5 LTS. Six portals (Admin, Headmistress, Teacher, Staff, Student and Guest) cover registration, scheduling, live classes, quizzes, certificates, fees, salaries, messaging and the public website, while Moodle's own quiz, file and payment engines do the work underneath.",
     problem:
-      "Traditional LMS setups like out-of-the-box Moodle present steep cognitive friction for young Islamic studies students: cluttered navigation bars, jarring page redirects to `/course/view.php` or `/mod/quiz/`, disorienting chronologies, and confusing assessment feedback lacking teacher audio/recitation context.",
+      "Out-of-the-box Moodle is hard going for young students and covers only the teaching side. The academy also had to handle class links, recordings, rescheduling, fees and waivers, teacher pay, reminders, book sales and website changes across several time zones.",
     solution:
-      "Architected a custom headless student portal plugin (`local_alkithabportal`) that completely decouples Moodle's core database (`mdl_quiz`, `mdl_assign`, `mdl_grade_grades`) from the presentation tier. Engineered reverse-chronological session record books, universal dropdown state persistence, headless modal quiz execution and question breakdowns, and an automated 4-stage certificate verification checklist with zero native redirects.",
+      "Built a portal layer over Moodle's core with its own scheduling, billing and approval logic. Each class gets a recurring Google Meet link, attendance is read from Meet, and Fathom recordings are matched to their class and moved to YouTube. The accounts side covers instalments, waivers, discount codes, receipts and three teacher pay models. Teachers and students agree cover-up class dates in the portal, and WhatsApp carries the class and payment reminders. A quiz builder, a drag-and-drop certificate designer and a visual website editor let staff work without opening Moodle.",
+    security:
+      "Card payments are taken on the gateway's own page, and each confirmation is checked for signature, amount and currency before an order is marked as paid. Portal actions require a signed-in session and an anti-forgery key, with allow-lists limiting what Headmistress and Staff accounts can do. WhatsApp webhooks are signature-verified, social media and WhatsApp access tokens are stored encrypted, purchased e-books are stamped with the buyer's name, and an audit log records portal activity.",
     metrics: [
-      { num: "One portal", label: "Students never see raw Moodle pages" },
-      { num: "8 Curricula", label: "Multi-subject Islamic foundations" },
-      { num: "4-Tier", label: "Certificate approval gates" },
-      { num: "< 1s", label: "Headless quiz evaluation & telemetry" },
+      { num: "6 portals", label: "Admin, Headmistress, Teacher, Staff, Student & Guest" },
+      { num: "8 curricula", label: "Multi-subject Islamic foundations" },
+      { num: "4-step", label: "Certificate approval workflow" },
+      { num: "Automated", label: "Meet links, attendance, recordings & reminders" },
     ],
     previewImage: "/projects/alkithab/alkithab-student-home.png",
     gallery: [
@@ -927,7 +929,7 @@ const ALL_PROJECTS = [
       {
         id: "alkithab-portal",
         title: "Public Academy Storefront & Course Discovery",
-        desc: "High-conversion public portal for staging.alkithabacademy.com featuring course catalogs, faculty credentials, structured learning pathways, and direct student registration.",
+        desc: "Public academy website featuring course catalogs, faculty credentials, structured learning pathways, and direct student registration.",
         src: "/projects/alkithab/alkithab-portal-home.png",
         tabLabel: "🌐 Public Web Storefront",
       },
@@ -1429,9 +1431,9 @@ export const RECRUITER_KNOWLEDGE = [
     action: { label: "Inspect Slow Rise Pizza Case Study", href: "/projects/slowrise-pizza" },
   },
   {
-    keywords: ["alkithab", "alkithab academy", "moodle", "edtech", "lms", "learning portal", "zero-redirect", "quiz"],
+    keywords: ["alkithab", "alkithab academy", "moodle", "edtech", "lms", "learning portal", "zero-redirect", "quiz", "certificates", "google meet", "fathom"],
     answer:
-      "Al Kithab Academy is an enterprise EdTech platform and headless student learning portal engineered by Khuzemah. Built on Moodle 4.5.13+ (LTS) core and a custom plugin (local_alkithabportal), it enforces the strict 'Zero-Redirect In-Portal Sandbox' rule — students never see raw Moodle pages. Features an emerald & navy UI (#14B8A6, #0F2744), reverse-chronological attendance record books with teacher remarks, headless timed quiz modals with instant grading telemetry, 4-tier certificate approval workflows (Course Content, Assessment, Teacher Approval, Headmistress Approval), and automated Google Drive cloud backup synchronization.",
+      "Al Kithab Academy is an online Islamic academy platform Khuzemah built as custom plugins on Moodle 4.5 LTS. Six portals (Admin, Headmistress, Teacher, Staff, Student and Guest) cover live classes, quizzes, certificates, fees, teacher pay, messaging, an e-book shop and a visual website editor. Google Meet links and attendance, Fathom-to-YouTube recordings and WhatsApp reminders are automated. Security measures include verified payment confirmations, role-based action limits, signed webhooks and encrypted integration tokens.",
     action: { label: "Inspect Al Kithab Academy Case Study", href: "/projects/alkithab-academy" },
   },
   {
