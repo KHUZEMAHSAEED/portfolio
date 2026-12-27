@@ -115,7 +115,11 @@ export default function CaseStudy({ project: proj, currentTab = 0, onTabChange, 
             </div>
           )}
 
-          <figure className="gallery-figure">
+          {/* With several screenshots, one fixed ratio per gallery stops the page jumping between tabs. */}
+          <figure
+            className={`gallery-figure ${proj.gallery.length > 1 ? "is-steady" : ""}`}
+            style={proj.galleryRatio ? { "--gallery-ratio": proj.galleryRatio } : undefined}
+          >
             <button
               type="button"
               className="gallery-frame"
@@ -132,16 +136,25 @@ export default function CaseStudy({ project: proj, currentTab = 0, onTabChange, 
                 alt={activeItem.title || "Project screenshot"}
                 width={1200}
                 height={750}
-                className="gallery-img"
+                className={`gallery-img ${activeItem.fit === "contain" ? "is-contained" : ""}`}
                 sizes="(max-width: 768px) 100vw, (max-width: 1240px) 90vw, 1100px"
               />
               <span className="work-media-hint">
                 <IconZoom size={15} /> Enlarge
               </span>
             </button>
+            {/* All captions share one grid cell, so the space always fits the longest. */}
             <figcaption>
-              <strong>{activeItem.title}</strong>
-              <span>{activeItem.desc}</span>
+              {proj.gallery.map((item) => (
+                <span
+                  key={item.id}
+                  className={`gallery-caption ${item.id === activeItem.id ? "is-active" : ""}`}
+                  aria-hidden={item.id !== activeItem.id}
+                >
+                  <strong>{item.title}</strong>
+                  <span>{item.desc}</span>
+                </span>
+              ))}
             </figcaption>
           </figure>
         </div>

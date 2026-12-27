@@ -3397,13 +3397,34 @@ ol {
   border-top: 1px solid var(--line);
 }
 
+.is-steady .gallery-img {
+  aspect-ratio: var(--gallery-ratio, 16 / 10);
+  object-fit: cover;
+  object-position: top;
+}
+
+.is-steady .gallery-img.is-contained {
+  object-fit: contain;
+}
+
 .gallery-figure figcaption {
   display: grid;
-  gap: 4px;
   margin-top: 14px;
   font-size: 14.5px;
   color: var(--ink-2);
   max-width: 90ch;
+}
+
+.gallery-caption {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  visibility: hidden;
+}
+
+.gallery-caption.is-active {
+  visibility: visible;
 }
 
 .gallery-figure figcaption strong {

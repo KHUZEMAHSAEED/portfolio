@@ -562,6 +562,7 @@ export const PROJECT_CATEGORIES = [
 const ALL_PROJECTS = [
   {
     id: "uae-proptech",
+    galleryRatio: 1.95,
     category: "proptech",
     domain: "UAE PropTech & Real Estate",
     role: "Full Stack Developer",
@@ -633,7 +634,8 @@ const ALL_PROJECTS = [
     domain: "Luxury PropTech & Bitrix24 CRM Engine",
     role: "Full Stack Developer",
     stack: "React 19 · TypeScript 5 · Node.js / Express (BFF) · Vite · Leaflet (Dark Matter) · Reelly API v2.0 · Bitrix24 CRM · Multi-Currency",
-    liveUrl: "https://reelly-khuzemah.vercel.app",
+    // Hidden while the deployment sits behind a Vercel login; restore once it is public:
+    // liveUrl: "https://reelly-khuzemah.vercel.app",
     title: "Reelly Luxe — Off-Plan Property Portal with Bitrix24 Deal Matching",
     shortDescription:
       "Enterprise real estate platform unifying Reelly API v2.0 off-plan feeds with Bitrix24 CRM, featuring dual-mode luxury discovery, Leaflet dark maps, live currency conversions, and automated VIP proposal generation.",
@@ -840,6 +842,7 @@ const ALL_PROJECTS = [
         title: "Mobile PWA Experience & Native App Tab Bar",
         desc: "Mobile-first responsive architecture with custom bottom navigation bar, quick listing tiles, and offline-capable Service Worker caching.",
         src: "/projects/hash-move/hashmove-mobile.png",
+        fit: "contain",
         tabLabel: "📱 Mobile App & PWA",
       },
     ],
@@ -1086,6 +1089,7 @@ const ALL_PROJECTS = [
   },
   {
     id: "uae-hrm",
+    galleryRatio: 2.12,
     category: "fintech",
     domain: "Enterprise SaaS & Fintech Compliance",
     role: "Full Stack Developer",
