@@ -1,14 +1,13 @@
 # Khuzemah Saeed — Portfolio
 
-A single-page Next.js (App Router) portfolio built from your resume. Visual
-concept: you as an integration hub — the hero diagram maps the real
-platforms you've connected (Property Finder, Bitrix24, Stripe, Cin7,
-HubSpot, WordPress, an AI chatbot) around a central node, echoing the
-"third-party integrations" thread that runs through your actual work.
+A Next.js (App Router) portfolio: a homepage, a searchable project index and
+ten case-study pages.
 
-No UI framework/CSS library is used — just plain CSS with a small design
-token system (colors, type, spacing) in `app/globals.css`, so there's
-nothing extra to configure.
+The palette comes from the portrait: its cool grey wall is the page colour and
+the oxblood knit is the accent. The signature element is the "What I've wired
+together" panel, which connects real platforms to the case studies behind them.
+
+No UI framework or CSS library is used, just plain CSS with design tokens.
 
 ## Run it locally
 
@@ -43,11 +42,20 @@ All copy lives in `data/portfolioData.js`:
   "hiring snapshot". Optional fields (`noticePeriod`, `employmentType`,
   `relocation`, `languages`, `photo`, `certifications`, `testimonials`) stay
   hidden on the site until you fill them in.
-- `IMPACT`, `DOMAINS`, `FAQ` — homepage numbers, industries and recruiter Q&A.
+- `IMPACT`, `DOMAINS`, `FAQ` — headline numbers (shown beside the matching job),
+  industries and recruiter Q&A.
+- `SERVICES`, `PROCESS`, `SYSTEMS` — services, working process and the connected
+  systems panel (`SYSTEMS` points at `NODES` and at case studies).
 - `PROJECT_CARDS` / `HOMEPAGE_PROJECTS` — short card copy and which case
   studies appear on the homepage (and in what order).
 - `FEATURED_PROJECTS`, `EXPERIENCE`, `SKILLS`, `CORE_SKILLS` — full case
   studies, work history and the skills matrix.
 
-Styling is plain CSS with design tokens at the top of `app/globals.css`
-(light theme by default, dark theme via `prefers-color-scheme`).
+## Styling
+
+- `app/globals.css` — design tokens, base styles, buttons, forms, header, footer
+- `app/styles/home.css`, `projects.css`, `overlays.css` — everything else
+
+Light and dark themes follow `prefers-color-scheme`. Breakpoints are 760px and
+960px. Sections are server components; only interactive parts ship JavaScript,
+and dialogs load the first time they are opened (`components/Shell.jsx`).

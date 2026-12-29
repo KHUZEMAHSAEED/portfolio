@@ -27,20 +27,20 @@ export default async function Image({ params }) {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F7F6F2",
+          backgroundColor: "#DEDEDD",
           padding: "64px 80px",
-          color: "#15171A",
+          color: "#1D1014",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, color: "#454A52" }}>{project.domain}</div>
+        <div style={{ display: "flex", fontSize: 26, color: "#463A3E" }}>{project.domain}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 700, letterSpacing: "-2px", lineHeight: 1.1 }}>
             {card.name || project.title}
           </div>
-          <div style={{ display: "flex", marginTop: 24, fontSize: 32, color: "#1D3AA6" }}>{card.outcome || ""}</div>
+          <div style={{ display: "flex", marginTop: 24, fontSize: 32, color: "#6E1A2E" }}>{card.outcome || ""}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24 }}>
-          <div style={{ display: "flex", color: "#454A52" }}>{stack.join("  ·  ")}</div>
+          <div style={{ display: "flex", color: "#463A3E" }}>{stack.join("  ·  ")}</div>
           <div style={{ display: "flex", fontWeight: 700 }}>{PROFILE.name}</div>
         </div>
       </div>

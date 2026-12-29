@@ -9,7 +9,6 @@ export default function ZenaWalkVisual() {
 
   const translations = {
     it: {
-      flag: "🇮🇹",
       name: "Italiano (Base / Default)",
       hero_title: "Cammina · Ascolta · Scopri",
       hero_tagline: "Tour a piedi a Genova. Indossa le cuffie e scopri la città autentica.",
@@ -18,16 +17,14 @@ export default function ZenaWalkVisual() {
       fallback_note: "Lingua nativa e sorgente per tutti i contenuti.",
     },
     en: {
-      flag: "🇬🇧",
       name: "English",
       hero_title: "Walk · Listen · Discover",
       hero_tagline: "Walking tours in Genoa. Put on your headphones and discover the authentic city.",
       search_ph: "Search an itinerary or place...",
       cta: "Start the tour",
-      fallback_note: "Fallback automatico su Italiano se una chiave manca.",
+      fallback_note: "Falls back to Italian automatically when a key is missing.",
     },
     fr: {
-      flag: "🇫🇷",
       name: "Français",
       hero_title: "Marchez · Écoutez · Découvrez",
       hero_tagline: "Visites à pied à Gênes. Mettez vos écouteurs et découvrez la ville authentique.",
@@ -36,7 +33,6 @@ export default function ZenaWalkVisual() {
       fallback_note: "Repli automatique sur l'italien en cas de clé manquante.",
     },
     de: {
-      flag: "🇩🇪",
       name: "Deutsch",
       hero_title: "Gehen · Hören · Entdecken",
       hero_tagline: "Rundgänge zu Fuß in Genua. Kopfhörer auf und die echte Stadt entdecken.",
@@ -45,7 +41,6 @@ export default function ZenaWalkVisual() {
       fallback_note: "Automatischer Fallback auf Italienisch bei fehlenden Texten.",
     },
     es: {
-      flag: "🇪🇸",
       name: "Español",
       hero_title: "Camina · Escucha · Descubre",
       hero_tagline: "Tours a pie en Génova. Ponte los auriculares y descubre la ciudad auténtica.",
@@ -58,133 +53,58 @@ export default function ZenaWalkVisual() {
   const current = translations[selectedLang];
 
   return (
-    <div className="wisemarket-visual panel" style={{ marginTop: "24px" }}>
+    <div className="blueprint">
       {/* Header bar */}
-      <div className="wisemarket-visual-head">
-        <div className="wisemarket-tag">
-          <span className="wisemarket-pulse-dot" style={{ background: "#8B5CF6", boxShadow: "0 0 10px #8B5CF6" }} />
+      <div className="blueprint-head">
+        <div className="blueprint-title">
           <span>Multilingual Engine &amp; Cloudflare R2 Architecture</span>
         </div>
 
-        <div className="wisemarket-nav" role="tablist" aria-label="ZenaWalk Specifications">
+        <div className="filters" role="group" aria-label="ZenaWalk Specifications">
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "languages"}
-            className={`gallery-tab ${activeTab === "languages" ? "active" : ""}`}
+            aria-pressed={activeTab === "languages"}
             onClick={() => setActiveTab("languages")}
           >
-            🌐 5-Language CMS Live Preview
+            5-Language CMS Live Preview
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "r2"}
-            className={`gallery-tab ${activeTab === "r2" ? "active" : ""}`}
+            aria-pressed={activeTab === "r2"}
             onClick={() => setActiveTab("r2")}
           >
-            ⚡ Cloudflare R2 Media CDN
+            Cloudflare R2 Media CDN
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "cms"}
-            className={`gallery-tab ${activeTab === "cms" ? "active" : ""}`}
+            aria-pressed={activeTab === "cms"}
             onClick={() => setActiveTab("cms")}
           >
-            ⚙️ Centralized Content Architecture
+            Centralized Content Architecture
           </button>
         </div>
       </div>
 
       {/* Main Viewport */}
-      <div className="wisemarket-canvas">
+      <div className="blueprint-canvas">
         {activeTab === "languages" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-            {/* Language Selector Chips */}
-            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", alignItems: "center" }}>
-              <span style={{ fontSize: "12px", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 700 }}>
-                Select Active Language:
-              </span>
-              {Object.keys(translations).map((langKey) => {
-                const item = translations[langKey];
-                const isSelected = selectedLang === langKey;
-                return (
-                  <button
-                    key={langKey}
-                    type="button"
-                    onClick={() => setSelectedLang(langKey)}
-                    style={{
-                      background: isSelected ? "var(--accent-gradient)" : "var(--bg-surface)",
-                      color: isSelected ? "#ffffff" : "var(--text-secondary)",
-                      border: isSelected ? "1px solid rgba(139, 92, 246, 0.5)" : "1px solid var(--border-subtle)",
-                      padding: "6px 14px",
-                      borderRadius: "6px",
-                      fontSize: "13px",
-                      fontWeight: 600,
-                      cursor: "pointer",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      transition: "all 0.18s ease",
-                    }}
-                  >
-                    <span>{item.flag}</span>
-                    <span>{item.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Live Rendered Teaser Card */}
-            <div
-              style={{
-                background: "linear-gradient(135deg, rgba(23, 23, 30, 0.95) 0%, rgba(16, 16, 20, 0.98) 100%)",
-                border: "1px solid rgba(139, 92, 246, 0.3)",
-                borderRadius: "12px",
-                padding: "24px",
-                boxShadow: "0 12px 30px rgba(0, 0, 0, 0.5)",
-                position: "relative",
-                overflow: "hidden",
-              }}
-            >
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "16px", flexWrap: "wrap", gap: "10px" }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                  <Image
-                    src="/projects/zenawalk/zenawalk-icon.png"
-                    alt="ZenaWalk Icon"
-                    width={32}
-                    height={32}
-                    style={{ borderRadius: "8px" }}
-                  />
-                  <div>
-                    <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--text-primary)" }}>ZenaWalk Interface</span>
-                    <span style={{ display: "block", fontSize: "11px", color: "#A1A1B0" }}>Locale: {selectedLang.toUpperCase()} · Live Content Rendering</span>
-                  </div>
-                </div>
-
-                <div style={{ background: "rgba(139, 92, 246, 0.15)", border: "1px solid rgba(139, 92, 246, 0.3)", color: "#C084FC", fontSize: "11px", fontWeight: 600, padding: "4px 10px", borderRadius: "9999px" }}>
-                  {current.fallback_note}
-                </div>
-              </div>
-
-              <div style={{ marginBottom: "16px" }}>
-                <h3 style={{ fontFamily: "var(--font-display)", fontSize: "28px", fontWeight: 800, color: "#F5F5F7", margin: "0 0 8px", letterSpacing: "-0.02em" }}>
-                  {current.hero_title}
-                </h3>
-                <p style={{ fontSize: "15px", color: "var(--text-secondary)", maxWidth: "60ch", margin: 0, lineHeight: 1.6 }}>
-                  {current.hero_tagline}
-                </p>
-              </div>
-
-              <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
-                <div style={{ background: "rgba(10, 10, 14, 0.8)", border: "1px solid var(--border-subtle)", borderRadius: "6px", padding: "10px 16px", fontSize: "13px", color: "var(--text-muted)", flex: 1, minWidth: "220px" }}>
-                  🔍 {current.search_ph}
-                </div>
-                <button type="button" className="btn btn-primary" style={{ padding: "10px 20px", fontSize: "13.5px" }}>
-                  {current.cta} 🎧
+          <div className="locale">
+            <div className="filters" role="group" aria-label="Preview language">
+              {Object.entries(translations).map(([key, item]) => (
+                <button key={key} type="button" aria-pressed={selectedLang === key} onClick={() => setSelectedLang(key)}>
+                  {item.name}
                 </button>
-              </div>
+              ))}
+            </div>
+            <div className="locale-card" lang={selectedLang} aria-live="polite">
+              <Image src="/projects/zenawalk/zenawalk-icon.png" alt="" width={40} height={40} />
+              <p className="locale-title">{current.hero_title}</p>
+              <p>{current.hero_tagline}</p>
+              <p className="locale-ui">
+                <span>{current.search_ph}</span>
+                <span className="is-cta">{current.cta}</span>
+              </p>
+              <p className="locale-note">{current.fallback_note}</p>
             </div>
           </div>
         )}
@@ -194,15 +114,15 @@ export default function ZenaWalkVisual() {
             <div className="wm-col">
               <span className="wm-col-label">Certified Guide &amp; Admin Studio</span>
               <div className="wm-node-box">
-                <span className="wm-flag">🎧 Narration Uploads</span>
+                <span className="wm-flag">Narration Uploads</span>
                 <span className="wm-node-sub">High-bitrate MP3 / AAC recordings</span>
               </div>
               <div className="wm-node-box">
-                <span className="wm-flag">📸 Visual Itineraries</span>
+                <span className="wm-flag">Visual Itineraries</span>
                 <span className="wm-node-sub">Hi-res landmark photography</span>
               </div>
               <div className="wm-node-box">
-                <span className="wm-flag">🗺️ GPX Waypoints</span>
+                <span className="wm-flag">GPX Waypoints</span>
                 <span className="wm-node-sub">OpenRouteService GPS coordinate files</span>
               </div>
             </div>
@@ -293,8 +213,7 @@ export default function ZenaWalkVisual() {
       </div>
 
       {/* Footer Specification Note */}
-      <div className="wisemarket-visual-foot">
-        <span className="icon">🏛️</span>
+      <div className="blueprint-foot">
         <span>
           <strong>Genoa Tourism Platform:</strong> Engineered by Khuzemah Saeed using Python (Flask), MySQL, Cloudflare R2, and Vanilla JS, serving certified guided pedestrian tours across Genoa, Italy.
         </span>

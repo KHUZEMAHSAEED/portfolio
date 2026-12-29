@@ -14,11 +14,11 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#15171A",
-          color: "#F7F6F2",
+          backgroundColor: "#5A1526",
+          color: "#F6ECED",
           fontSize: 72,
           fontWeight: 600,
-          fontFamily: "monospace",
+          fontFamily: "sans-serif",
         }}
       >
         KS

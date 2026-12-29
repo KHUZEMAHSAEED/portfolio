@@ -6,64 +6,57 @@ export default function WiseMarketVisual() {
   const [activeTab, setActiveTab] = useState("inventory");
 
   return (
-    <div className="wisemarket-visual panel">
+    <div className="blueprint">
       {/* Visual Header */}
-      <div className="wisemarket-visual-head">
-        <div className="wisemarket-tag">
-          <span className="wisemarket-pulse-dot" />
+      <div className="blueprint-head">
+        <div className="blueprint-title">
           <span>Architecture Specification · Multi-Region Pipeline</span>
         </div>
-        <div className="wisemarket-nav" role="tablist" aria-label="Architecture Pipelines">
+        <div className="filters" role="group" aria-label="Architecture Pipelines">
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "inventory"}
-            className={`gallery-tab ${activeTab === "inventory" ? "active" : ""}`}
+            aria-pressed={activeTab === "inventory"}
             onClick={() => setActiveTab("inventory")}
           >
-            📦 4-Country Inventory Sync
+            4-Country Inventory Sync
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "dispatch"}
-            className={`gallery-tab ${activeTab === "dispatch" ? "active" : ""}`}
+            aria-pressed={activeTab === "dispatch"}
             onClick={() => setActiveTab("dispatch")}
           >
-            🚚 Automated Courier Dispatch
+            Automated Courier Dispatch
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "security"}
-            className={`gallery-tab ${activeTab === "security" ? "active" : ""}`}
+            aria-pressed={activeTab === "security"}
             onClick={() => setActiveTab("security")}
           >
-            🛡️ SMS OTP &amp; Concurrency
+            SMS OTP &amp; Concurrency
           </button>
         </div>
       </div>
 
       {/* Interactive Blueprint Viewport */}
-      <div className="wisemarket-canvas">
+      <div className="blueprint-canvas">
         {activeTab === "inventory" && (
           <div className="wm-blueprint-grid">
             <div className="wm-col">
               <span className="wm-col-label">Regional Warehouses (4 Hubs)</span>
               <div className="wm-node-box">
-                <span className="wm-flag">🇦🇺 Australia</span>
+                <span className="wm-flag">Australia</span>
                 <span className="wm-node-sub">Warehouse Hub AU-01</span>
               </div>
               <div className="wm-node-box">
-                <span className="wm-flag">🇳🇿 New Zealand</span>
+                <span className="wm-flag">New Zealand</span>
                 <span className="wm-node-sub">Warehouse Hub NZ-01</span>
               </div>
               <div className="wm-node-box">
-                <span className="wm-flag">🇦🇪 UAE</span>
+                <span className="wm-flag">UAE</span>
                 <span className="wm-node-sub">Dubai Logistics Hub</span>
               </div>
               <div className="wm-node-box">
-                <span className="wm-flag">🇵🇰 Pakistan</span>
+                <span className="wm-flag">Pakistan</span>
                 <span className="wm-node-sub">Lahore Central Hub</span>
               </div>
             </div>
@@ -133,15 +126,15 @@ export default function WiseMarketVisual() {
             <div className="wm-col">
               <span className="wm-col-label">Logistics Providers</span>
               <div className="wm-node-box brand-tcs">
-                <span className="wm-flag">🔴 TCS Express API</span>
+                <span className="wm-flag">TCS Express API</span>
                 <span className="wm-node-sub">Consignment booking &amp; tracking</span>
               </div>
               <div className="wm-node-box brand-lcs">
-                <span className="wm-flag">🟡 Leopards Courier</span>
+                <span className="wm-flag">Leopards Courier</span>
                 <span className="wm-node-sub">COD disbursement webhooks</span>
               </div>
               <div className="wm-node-box brand-mnp">
-                <span className="wm-flag">🔵 M&amp;P Logistics</span>
+                <span className="wm-flag">M&amp;P Logistics</span>
                 <span className="wm-node-sub">Bulk consignment manifests</span>
               </div>
             </div>
@@ -193,8 +186,7 @@ export default function WiseMarketVisual() {
       </div>
 
       {/* Architecture Footer Note */}
-      <div className="wisemarket-visual-foot">
-        <span className="icon">📐</span>
+      <div className="blueprint-foot">
         <span>
           <strong>Architecture Blueprint:</strong> Production data flow engineered by Khuzemah Saeed at WiseMarket (Oz Techwork), orchestrating cross-border inventory and automated courier fulfillment.
         </span>

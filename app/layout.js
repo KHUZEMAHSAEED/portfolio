@@ -1,19 +1,17 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
+import "./styles/home.css";
+import "./styles/projects.css";
+import "./styles/overlays.css";
 
-const inter = Inter({
+// One variable family: the width axis does the work a second typeface usually would.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-jetbrains",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -100,14 +98,14 @@ const jsonLd = {
 
 export const viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F6F2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0E1013" },
+    { media: "(prefers-color-scheme: light)", color: "#E0E0DF" },
+    { media: "(prefers-color-scheme: dark)", color: "#170E11" },
   ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={archivo.variable}>
       <head>
         <script
           type="application/ld+json"

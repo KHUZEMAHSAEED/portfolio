@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { FEATURED_PROJECTS, PROJECT_CARDS, PROFILE } from "@/data/portfolioData";
 import { SITE_URL } from "@/lib/site";
+import { projectName } from "@/lib/projects";
 import ProjectPage from "@/components/ProjectPage";
 
 export const dynamicParams = false;
@@ -34,8 +35,6 @@ export default async function Page({ params }) {
   if (index === -1) notFound();
 
   const count = FEATURED_PROJECTS.length;
-  const toLink = (p) => ({ id: p.id, name: PROJECT_CARDS[p.id]?.name || p.title });
-  const current = toLink(FEATURED_PROJECTS[index]);
 
   const breadcrumbs = {
     "@context": "https://schema.org",
@@ -43,7 +42,7 @@ export default async function Page({ params }) {
     itemListElement: [
       ["Home", SITE_URL],
       ["Case studies", `${SITE_URL}/projects`],
-      [current.name, `${SITE_URL}/projects/${slug}`],
+      [projectName(FEATURED_PROJECTS[index]), `${SITE_URL}/projects/${slug}`],
     ].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
   };
 
@@ -52,8 +51,8 @@ export default async function Page({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       <ProjectPage
         project={FEATURED_PROJECTS[index]}
-        previous={toLink(FEATURED_PROJECTS[(index - 1 + count) % count])}
-        next={toLink(FEATURED_PROJECTS[(index + 1) % count])}
+        previous={FEATURED_PROJECTS[(index - 1 + count) % count]}
+        next={FEATURED_PROJECTS[(index + 1) % count]}
       />
     </>
   );

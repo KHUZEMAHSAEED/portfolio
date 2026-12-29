@@ -1,4 +1,4 @@
-import { EXPERIENCE } from "@/data/portfolioData";
+import { EXPERIENCE, IMPACT } from "@/data/portfolioData";
 import SectionHeading from "./SectionHeading";
 import { IconChevronDown } from "./Icons";
 
@@ -21,61 +21,66 @@ function formatDuration(start, end) {
 
 export default function ExperienceTimeline() {
   return (
-    <section id="experience" className="section section-alt" aria-labelledby="experience-title">
+    <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="wrap">
-        <SectionHeading
-          id="experience-title"
-          eyebrow="Experience"
-          title="Six years, three companies, one thread: systems that integrate"
-        />
+        <SectionHeading id="experience-title" title="Six years, three companies, one thread: systems that integrate" />
 
         <ol className="timeline">
-          {EXPERIENCE.map((role, idx) => (
-            <li className="timeline-item" key={role.company + role.period}>
-              <div className="timeline-when">
-                <span className="timeline-period">{role.period}</span>
-                <span className="timeline-duration">{formatDuration(role.start, role.end)}</span>
-                {idx === 0 && !role.end && <span className="badge badge-success">Current</span>}
-              </div>
+          {EXPERIENCE.map((role) => {
+            const figures = IMPACT.filter((m) => m.company === role.company);
+            return (
+              <li className="timeline-item reveal" key={role.company + role.period}>
+                <div className="timeline-when">
+                  <span className="timeline-period">{role.period}</span>
+                  <span>{formatDuration(role.start, role.end)}</span>
+                </div>
 
-              <div className="timeline-body">
-                <h3 className="timeline-title">{role.title}</h3>
-                <p className="timeline-company">
-                  <strong>{role.company}</strong>
-                  <span aria-hidden="true"> · </span>
-                  {role.location}
-                </p>
-
-                <ul className="timeline-highlights">
-                  {role.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-
-                <details className="timeline-details">
-                  <summary>
-                    <span>
-                      {role.projects.length} project{role.projects.length > 1 ? "s" : ""} in detail
-                    </span>
-                    <IconChevronDown size={16} />
-                  </summary>
-                  <div className="timeline-projects">
-                    {role.projects.map((project) => (
-                      <div className="timeline-project" key={project.name}>
-                        <p className="timeline-project-name">{project.name}</p>
-                        <p className="timeline-project-stack">{project.stack}</p>
-                        <ul>
-                          {project.points.map((point) => (
-                            <li key={point}>{point}</li>
-                          ))}
-                        </ul>
-                      </div>
+                <div className="timeline-body">
+                  <h3>
+                    {role.title}, <span>{role.company}</span>
+                  </h3>
+                  <p className="timeline-location">{role.location}</p>
+                  <ul className="timeline-highlights">
+                    {role.highlights.map((h) => (
+                      <li key={h}>{h}</li>
                     ))}
-                  </div>
-                </details>
-              </div>
-            </li>
-          ))}
+                  </ul>
+
+                  <details className="disclosure">
+                    <summary>
+                      {role.projects.length} project{role.projects.length > 1 ? "s" : ""} in detail
+                      <IconChevronDown size={16} />
+                    </summary>
+                    <div className="timeline-projects">
+                      {role.projects.map((project) => (
+                        <div key={project.name}>
+                          <h4>{project.name}</h4>
+                          <p className="timeline-stack">{project.stack.split("·").map((t) => t.trim()).join(", ")}</p>
+                          <ul>
+                            {project.points.map((point) => (
+                              <li key={point}>{point}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  </details>
+                </div>
+
+                {figures.length > 0 && (
+                  <ul className="timeline-figures">
+                    {figures.map((m) => (
+                      <li key={m.label}>
+                        <strong>{m.value}</strong>
+                        <span>{m.label}</span>
+                        <small>{m.detail}</small>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

@@ -268,9 +268,9 @@ export const RECOMMENDATIONS = [
 // Headline impact numbers. Every figure comes from the resume / case studies.
 export const IMPACT = [
   { value: "6+", label: "years in production", detail: "Full stack delivery since 2020" },
-  { value: "15,000+", label: "property units synced", detail: "Across Property Finder, Bayut & Dubizzle" },
-  { value: "80%", label: "less manual fulfilment", detail: "Automated courier dispatch at WiseMarket" },
-  { value: "58%", label: "faster page loads", detail: "LCP cut across 15+ e-commerce sites" },
+  { value: "15,000+", label: "property units synced", company: "Saabsoft", detail: "Across Property Finder, Bayut & Dubizzle" },
+  { value: "80%", label: "less manual fulfilment", company: "Oz Techwork / WiseMarket", detail: "Automated courier dispatch at WiseMarket" },
+  { value: "58%", label: "faster page loads", company: "Oz Techwork / WiseMarket", detail: "LCP cut across 15+ e-commerce sites" },
 ];
 
 export const DOMAINS = [
@@ -470,6 +470,67 @@ export const NODES = [
     role: "Automated courier dispatch & tracking",
     stack: "SOAP / REST APIs · Webhook Listeners",
     impact: "Processed 10,000+ monthly shipments with automated airway bill generation.",
+  },
+];
+
+// Homepage "connected systems" panel. Each row points at a NODES entry and the case study that proves it.
+// `proof` replaces the node's impact line where that line quotes a figure the resume doesn't carry.
+export const SYSTEMS = [
+  { node: "proptech", project: "uae-proptech" },
+  { node: "bitrix", project: "reelly-luxe" },
+  { node: "aichat", project: "uae-proptech", proof: "Asks buyers about budget, property type and tenure, then hands the CRM a qualified lead." },
+  { node: "supplychain", project: "wisemarket" },
+  { node: "couriers", project: "wisemarket", proof: "Consignments, labels and tracking created automatically, cutting manual fulfilment work by 80%." },
+  { node: "payments", project: "slowrise-pizza" },
+  { node: "hubspot" },
+  { node: "cms", project: "crediblock" },
+];
+
+// What clients and employers can hand over, each backed by published case studies.
+export const SERVICES = [
+  {
+    title: "Integrations and CRM automation",
+    body: "Two-way sync between portals, CRMs, ERPs and couriers, with deduplication, retry queues and a log of what changed.",
+    projects: ["uae-proptech", "wisemarket"],
+  },
+  {
+    title: "Backend systems and APIs",
+    body: "Data models, business rules and APIs in Laravel or Python, including the calculations that have to be right every month.",
+    projects: ["uae-hrm", "zenawalk"],
+  },
+  {
+    title: "AI inside real workflows",
+    body: "Lead qualification and document screening that show their evidence and leave the final decision with a person.",
+    projects: ["talentfilter-ai", "uae-proptech"],
+  },
+  {
+    title: "Complete web products",
+    body: "Portals, marketplaces, learning platforms and subscription shops, from the database through to the React or WordPress front end.",
+    projects: ["alkithab-academy", "reelly-luxe", "slowrise-pizza"],
+  },
+];
+
+// How a project runs. The examples come from the case studies.
+export const PROCESS = [
+  {
+    title: "Plan",
+    body: "Agree which system owns each piece of data before drawing a screen. Most integration bugs are two systems both believing they are right.",
+    example: "Deduplication rules came first on the property portal sync.",
+  },
+  {
+    title: "Build",
+    body: "Data model and API first, then the interface people use every day, delivered in working slices.",
+    example: "The HRM platform is five modules feeding one payroll run.",
+  },
+  {
+    title: "Test",
+    body: "Check the unhappy paths: duplicate webhooks, expired tokens, wrong amounts and requests from people without permission.",
+    example: "CrediPost checks a nonce and a capability on every AJAX endpoint.",
+  },
+  {
+    title: "Deliver",
+    body: "Ship it with the logs and admin tools a team needs to run it without calling a developer.",
+    example: "ZenaWalk's guides publish in five languages without a redeploy.",
   },
 ];
 

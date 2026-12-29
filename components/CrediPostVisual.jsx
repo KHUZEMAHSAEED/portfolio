@@ -6,36 +6,29 @@ export default function CrediPostVisual() {
   const [activeTab, setActiveTab] = useState("pipeline");
 
   return (
-    <div className="wisemarket-visual">
-      <div className="wisemarket-visual-head">
-        <div className="wisemarket-tag">
-          <span className="wisemarket-pulse-dot" />
+    <div className="blueprint">
+      <div className="blueprint-head">
+        <div className="blueprint-title">
           <span>Architecture · CrediPost v2.0</span>
         </div>
-        <div className="wisemarket-nav" role="tablist" aria-label="CrediPost architecture views">
+        <div className="filters" role="group" aria-label="CrediPost architecture views">
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "pipeline"}
-            className={`gallery-tab ${activeTab === "pipeline" ? "active" : ""}`}
+            aria-pressed={activeTab === "pipeline"}
             onClick={() => setActiveTab("pipeline")}
           >
             Curation pipeline
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "security"}
-            className={`gallery-tab ${activeTab === "security" ? "active" : ""}`}
+            aria-pressed={activeTab === "security"}
             onClick={() => setActiveTab("security")}
           >
             Security layers
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={activeTab === "rewrite"}
-            className={`gallery-tab ${activeTab === "rewrite" ? "active" : ""}`}
+            aria-pressed={activeTab === "rewrite"}
             onClick={() => setActiveTab("rewrite")}
           >
             v1 → v2 rewrite
@@ -43,7 +36,7 @@ export default function CrediPostVisual() {
         </div>
       </div>
 
-      <div className="wisemarket-canvas">
+      <div className="blueprint-canvas">
         {activeTab === "pipeline" && (
           <div className="wm-blueprint-grid">
             <div className="wm-col">
@@ -197,7 +190,7 @@ export default function CrediPostVisual() {
         )}
       </div>
 
-      <div className="wisemarket-visual-foot">
+      <div className="blueprint-foot">
         <span>
           <strong>Source:</strong> open on GitHub at KHUZEMAHSAEED/crediblock — line counts taken from the v2.0
           refactor commit.

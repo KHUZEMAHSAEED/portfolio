@@ -3,75 +3,99 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PROFILE } from "@/data/portfolioData";
+import { useShell } from "./Shell";
 import { IconDownload, IconMenu, IconClose } from "./Icons";
 
 const NAV = [
-  { href: "#work", label: "Work" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#about", label: "About" },
-  { href: "#faq", label: "FAQ" },
+  { id: "work", label: "Work" },
+  { id: "services", label: "Services" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
+  { id: "faq", label: "FAQ" },
 ];
 
-export default function SiteHeader({ onOpenContact }) {
+export default function SiteHeader({ name, title, resume }) {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
+  const { openContact } = useShell();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [section, setSection] = useState(null);
 
+  // Mark the section crossing the upper third of the screen as current.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!isHome) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setSection(e.target.id);
+          else setSection((s) => (s === e.target.id ? null : s));
+        }
+      },
+      { rootMargin: "-30% 0px -69% 0px" }
+    );
+    for (const { id } of NAV) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, [isHome]);
 
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e) => e.key === "Escape" && setMenuOpen(false);
+    const wide = window.matchMedia("(min-width: 961px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
+    document.documentElement.classList.add("menu-open");
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    return () => {
+      document.documentElement.classList.remove("menu-open");
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
   }, [menuOpen]);
 
-  const navHref = (href) => (isHome ? href : `/${href}`);
+  const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+    <header className={`site-header ${menuOpen ? "is-open" : ""}`}>
       <div className="wrap header-inner">
-        <Link className="brand" href="/" aria-label={`${PROFILE.name} — home`}>
-          <span className="brand-mark" aria-hidden="true">{PROFILE.initials}</span>
-          <span className="brand-text">
-            <span className="brand-name">{PROFILE.name}</span>
-            <span className="brand-role">{PROFILE.title}</span>
-          </span>
+        <Link className="brand" href="/" aria-label={`${name}, home`} onClick={closeMenu}>
+          <span className="brand-name">{name}</span>
+          <span className="brand-role">{title}</span>
         </Link>
 
-        <nav className={`header-nav ${menuOpen ? "is-open" : ""}`} aria-label="Primary">
-          {NAV.map((item) => (
-            <a key={item.href} href={navHref(item.href)} onClick={() => setMenuOpen(false)}>
-              {item.label}
-            </a>
-          ))}
+        <nav id="primary-nav" className="header-nav" aria-label="Primary">
+          {NAV.map(({ id, label }) => {
+            const current = isHome && section === id;
+            return (
+              <a
+                key={id}
+                href={isHome ? `#${id}` : `/#${id}`}
+                aria-current={current ? "location" : undefined}
+                onClick={closeMenu}
+              >
+                {label}
+              </a>
+            );
+          })}
           <Link
             href="/projects"
-            className={pathname.startsWith("/projects") ? "is-active" : ""}
-            onClick={() => setMenuOpen(false)}
+            aria-current={pathname === "/projects" ? "page" : pathname.startsWith("/projects") ? "true" : undefined}
+            onClick={closeMenu}
           >
             All projects
           </Link>
+          <a className="nav-cv" href={resume} download="Khuzemah_Saeed_Resume.pdf" onClick={closeMenu}>
+            Download CV
+          </a>
         </nav>
 
         <div className="header-actions">
-          <a
-            className="btn btn-ghost btn-sm hide-sm"
-            href={PROFILE.resume}
-            download="Khuzemah_Saeed_Resume.pdf"
-          >
-            <IconDownload size={16} />
-            <span>CV</span>
+          <a className="btn btn-quiet btn-sm header-cv" href={resume} download="Khuzemah_Saeed_Resume.pdf">
+            <IconDownload size={16} /> CV
           </a>
-          <button type="button" className="btn btn-primary btn-sm" onClick={onOpenContact}>
+          <button type="button" className="btn btn-primary btn-sm header-contact" onClick={openContact}>
             Contact
           </button>
           <button
@@ -79,9 +103,10 @@ export default function SiteHeader({ onOpenContact }) {
             className="menu-toggle"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
+            aria-controls="primary-nav"
             onClick={() => setMenuOpen((v) => !v)}
           >
-            {menuOpen ? <IconClose size={20} /> : <IconMenu size={20} />}
+            {menuOpen ? <IconClose size={22} /> : <IconMenu size={22} />}
           </button>
         </div>
       </div>

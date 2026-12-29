@@ -19,10 +19,10 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#F7F6F2",
+          backgroundColor: "#DEDEDD",
           padding: "72px 80px",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          color: "#15171A",
+          color: "#1D1014",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -34,8 +34,8 @@ export default function Image() {
               width: "64px",
               height: "64px",
               borderRadius: "16px",
-              backgroundColor: "#15171A",
-              color: "#F7F6F2",
+              backgroundColor: "#1D1014",
+              color: "#DEDEDD",
               fontSize: "24px",
               fontWeight: 600,
             }}
@@ -49,13 +49,13 @@ export default function Image() {
               gap: "12px",
               padding: "10px 22px",
               borderRadius: "999px",
-              backgroundColor: "#E3F3E8",
-              color: "#15803D",
+              backgroundColor: "#5A1526",
+              color: "#F6ECED",
               fontSize: "22px",
               fontWeight: 600,
             }}
           >
-            <div style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#15803D" }} />
+            <div style={{ width: "12px", height: "12px", borderRadius: "50%", backgroundColor: "#F6ECED" }} />
             Open to senior roles · Remote
           </div>
         </div>
@@ -66,9 +66,9 @@ export default function Image() {
           </div>
           <div style={{ display: "flex", marginTop: "24px", fontSize: "40px", fontWeight: 600 }}>
             Senior Full Stack Developer
-            <span style={{ color: "#8A8F98", fontWeight: 500, marginLeft: "16px" }}>/ Backend &amp; AI</span>
+            <span style={{ color: "#5E5357", fontWeight: 500, marginLeft: "16px" }}>/ Backend &amp; AI</span>
           </div>
-          <div style={{ marginTop: "20px", fontSize: "28px", color: "#454A52" }}>
+          <div style={{ marginTop: "20px", fontSize: "28px", color: "#463A3E" }}>
             6+ years · Property portals, CRMs, payroll, logistics &amp; AI automation
           </div>
         </div>
@@ -81,8 +81,8 @@ export default function Image() {
                 display: "flex",
                 padding: "10px 20px",
                 borderRadius: "999px",
-                backgroundColor: "#E8ECFB",
-                color: "#1D3AA6",
+                backgroundColor: "#EFEFEE",
+                color: "#6E1A2E",
                 fontSize: "22px",
                 fontWeight: 600,
               }}

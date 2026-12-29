@@ -1,22 +1,8 @@
-"use client";
-
 import Image from "next/image";
-import { PROFILE, EXPERIENCE, RECOMMENDATIONS } from "@/data/portfolioData";
+import { PROFILE, EXPERIENCE } from "@/data/portfolioData";
 import CopyButton from "./CopyButton";
-import {
-  IconDownload,
-  IconMail,
-  IconLinkedIn,
-  IconGitHub,
-  IconWhatsApp,
-  IconPin,
-  IconClock,
-  IconBriefcase,
-  IconCap,
-  IconGlobe,
-  IconUsers,
-  IconArrowUpRight,
-} from "./Icons";
+import { ContactButton } from "./Shell";
+import { IconDownload, IconMail, IconLinkedIn, IconGitHub, IconWhatsApp } from "./Icons";
 
 // Plain-text profile a recruiter can paste straight into an ATS note or an email to a hiring manager.
 function buildRecruiterSummary() {
@@ -38,63 +24,41 @@ function buildRecruiterSummary() {
   return lines.filter(Boolean).join("\n");
 }
 
-export default function Hero({ onOpenContact }) {
+export default function Hero() {
   const current = EXPERIENCE[0];
-
   const facts = [
-    { icon: IconBriefcase, label: "Current role", value: `${current.title}, ${current.company}` },
-    { icon: IconUsers, label: "Open to", value: PROFILE.openTo.join(" · ") },
-    { icon: IconPin, label: "Location", value: `${PROFILE.location} · ${PROFILE.workMode}` },
-    { icon: IconClock, label: "Time zone", value: `${PROFILE.timezone} · ${PROFILE.overlap}` },
-    PROFILE.noticePeriod && { icon: IconClock, label: "Notice period", value: PROFILE.noticePeriod },
-    PROFILE.employmentType && { icon: IconBriefcase, label: "Employment", value: PROFILE.employmentType },
-    PROFILE.relocation && { icon: IconGlobe, label: "Relocation", value: PROFILE.relocation },
-    { icon: IconCap, label: "Education", value: `BSc Computer Science, NUST` },
+    ["Now", `${current.title}, ${current.company}`],
+    ["Open to", PROFILE.openTo.join(", ")],
+    ["Based in", `${PROFILE.location}, ${PROFILE.timezone}`],
+    ["Overlap", PROFILE.overlap],
+    PROFILE.noticePeriod && ["Notice period", PROFILE.noticePeriod],
+    PROFILE.employmentType && [
+      "Employment",
+      [PROFILE.employmentType, PROFILE.relocation?.toLowerCase()].filter(Boolean).join(", "),
+    ],
+    ["Core stack", PROFILE.coreStack.join(", ")],
+    ["Education", "BSc Computer Science, NUST"],
   ].filter(Boolean);
 
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <div className="hero-main">
-          <div className="hero-identity">
-            <div className="hero-portrait">
-              {PROFILE.photo ? (
-                <Image src={PROFILE.photo} alt={PROFILE.name} width={240} height={240} preload />
-              ) : (
-                <span aria-hidden="true">{PROFILE.initials}</span>
-              )}
-            </div>
-            <p className="availability">
-              <span className="availability-dot" aria-hidden="true" />
-              Open to senior roles · Remote
-            </p>
-          </div>
-
-          <h1 id="hero-title" className="hero-title">
-            {PROFILE.name}
+      <div className="wrap hero-stage">
+        <div className="hero-copy">
+          <h1 id="hero-title">
+            <span className="hero-name">
+              {PROFILE.name}, {PROFILE.title}
+            </span>{" "}
+            <span className="hero-headline">I make business systems agree with each other.</span>
           </h1>
-          <p className="hero-role">
-            {PROFILE.title} <span className="hero-role-sep">/</span>{" "}
-            <span className="hero-role-alt">{PROFILE.specialty}</span>
-          </p>
-
           <p className="hero-summary">{PROFILE.summary}</p>
 
-          <ul className="hero-stack" aria-label="Core stack">
-            {PROFILE.coreStack.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-
-          <div className="hero-ctas">
+          <div className="btn-row">
             <a className="btn btn-primary btn-lg" href={PROFILE.resume} download="Khuzemah_Saeed_Resume.pdf">
-              <IconDownload size={18} />
-              <span>Download CV</span>
+              <IconDownload size={18} /> Download CV
             </a>
-            <button type="button" className="btn btn-secondary btn-lg" onClick={onOpenContact}>
-              <IconMail size={18} />
-              <span>Get in touch</span>
-            </button>
+            <ContactButton className="btn btn-outline btn-lg">
+              <IconMail size={18} /> Get in touch
+            </ContactButton>
           </div>
 
           <ul className="hero-links" aria-label="Profiles">
@@ -114,69 +78,54 @@ export default function Hero({ onOpenContact }) {
               </a>
             </li>
           </ul>
-
-          {RECOMMENDATIONS[0] && (
-            <a className="hero-quote" href="#recommendations">
-              <q>{RECOMMENDATIONS[0].pull}</q>
-              <span>
-                {RECOMMENDATIONS[0].name} · {RECOMMENDATIONS[0].relationship.toLowerCase()} · read all{" "}
-                {Math.max(PROFILE.linkedinRecommendations || 0, RECOMMENDATIONS.length)} recommendations
-              </span>
-            </a>
-          )}
         </div>
 
-        <aside className="snapshot" aria-label="Hiring snapshot">
-          <div className="snapshot-head">
-            <div>
-              <p className="snapshot-eyebrow">Hiring snapshot</p>
-              <p className="snapshot-years">
-                <strong>6+ years</strong> full stack
-              </p>
-              {PROFILE.linkedinRecommendations > 0 && (
-                <a
-                  className="snapshot-recs"
-                  href={`${PROFILE.linkedin}details/recommendations/`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {PROFILE.linkedinRecommendations} recommendations on LinkedIn
-                  <IconArrowUpRight size={14} />
-                </a>
-              )}
-            </div>
+        {PROFILE.photo && (
+          <div className="hero-portrait">
+            <Image
+              src={PROFILE.photo}
+              alt={`Portrait of ${PROFILE.name}`}
+              width={640}
+              height={640}
+              preload
+              quality={90}
+              sizes="(max-width: 960px) 300px, 560px"
+            />
           </div>
+        )}
+      </div>
 
-          <dl className="snapshot-facts">
-            {facts.map(({ icon: Icon, label, value }) => (
-              <div className="snapshot-fact" key={label}>
-                <dt>
-                  <Icon size={16} />
-                  {label}
-                </dt>
+      <div className="hero-band">
+        <div className="wrap">
+          <div className="hero-band-head">
+            <h2>Hiring snapshot</h2>
+            <p className="availability">Open to senior roles, remote</p>
+          </div>
+          <dl className="hero-facts">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
                 <dd>{value}</dd>
               </div>
             ))}
           </dl>
-
-          <div className="snapshot-contact">
-            <div className="snapshot-contact-row">
+          <div className="hero-band-foot">
+            <span>
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
               <CopyButton text={PROFILE.email} label="email" />
-            </div>
-            <div className="snapshot-contact-row">
+            </span>
+            <span>
               <a href={`tel:${PROFILE.phoneHref}`}>{PROFILE.phone}</a>
               <CopyButton text={PROFILE.phone} label="phone number" />
-            </div>
+            </span>
+            <CopyButton
+              text={buildRecruiterSummary()}
+              label="candidate summary"
+              idleText="Copy candidate summary"
+              className="is-wide"
+            />
           </div>
-
-          <CopyButton
-            text={buildRecruiterSummary()}
-            label="candidate summary"
-            idleText="Copy candidate summary"
-            className="snapshot-copy-all"
-          />
-        </aside>
+        </div>
       </div>
     </section>
   );

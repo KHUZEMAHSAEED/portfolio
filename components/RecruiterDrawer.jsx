@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { RECRUITER_KNOWLEDGE } from "@/data/portfolioData";
-import { IconClose } from "./Icons";
+import Dialog from "./Dialog";
+import { IconArrowRight, IconClose } from "./Icons";
 
 const QUICK_QUESTIONS = [
   ["UAE real estate experience", "Tell me about your UAE Real Estate experience"],
@@ -29,26 +30,19 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
     }
   }, [messages, isOpen]);
 
-  // Handle ESC key
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isOpen, onClose]);
-
   const handleSendPrompt = (promptText) => {
     const userMsg = { sender: "user", text: promptText };
     const query = promptText.toLowerCase();
 
-    // Whole-word matching, so short keywords like "ai" don't fire inside "availability".
-    const matched = RECRUITER_KNOWLEDGE.find((item) =>
-      item.keywords.some((kw) =>
+    // Whole-word matching, so short keywords like "ai" don't fire inside "availability". The entry with
+    // the most hits wins: "UAE HRM and WPS payroll" is about payroll, not every UAE project.
+    const hits = (item) =>
+      item.keywords.filter((kw) =>
         new RegExp(`\\b${kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(query)
-      )
-    );
+      ).length;
+    const matched = RECRUITER_KNOWLEDGE.map((item) => ({ item, score: hits(item) }))
+      .filter((m) => m.score > 0)
+      .sort((x, y) => y.score - x.score)[0]?.item;
 
     const reply = matched
       ? matched.answer
@@ -71,87 +65,52 @@ export default function RecruiterDrawer({ isOpen, onClose }) {
     handleSendPrompt(text);
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div
-      className="ai-drawer-backdrop"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="drawer-title"
-    >
-      <div className="ai-drawer" onClick={(e) => e.stopPropagation()}>
-        <div className="ai-drawer-header">
-          <div>
-            <div id="drawer-title" className="ai-drawer-title">
-              Recruiter Q&amp;A
-            </div>
-            <span className="ai-drawer-subtitle">
-              Answers drawn from Khuzemah&apos;s CV and case studies
-            </span>
-          </div>
-          <button
-            type="button"
-            className="ai-close-btn"
-            onClick={onClose}
-            aria-label="Close Assistant"
-          >
-            <IconClose size={18} />
-          </button>
+    <Dialog isOpen={isOpen} onClose={onClose} className="drawer" aria-labelledby="drawer-title">
+      <div className="dialog-head">
+        <div>
+          <h2 id="drawer-title">Recruiter Q&amp;A</h2>
+          <p>Answers drawn from Khuzemah&apos;s CV and case studies.</p>
         </div>
-
-        <div className="ai-chat-body" ref={chatBodyRef}>
-          {messages.map((m, idx) => (
-            <div key={idx} className={`ai-msg ai-msg-${m.sender}`}>
-              <span className="ai-msg-sender">
-                {m.sender === "user" ? "You" : "Portfolio"}
-              </span>
-              <div className="ai-bubble">
-                <p>{m.text}</p>
-                {m.action && (
-                  <div className="ai-bubble-action">
-                    <a
-                      href={m.action.href}
-                      className="ai-action-btn"
-                      onClick={() => {
-                        if (m.action.href.startsWith("#")) {
-                          onClose();
-                        }
-                      }}
-                    >
-                      {m.action.label} →
-                    </a>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="ai-chips-wrap">
-          <span className="ai-chips-label">Common questions</span>
-          {QUICK_QUESTIONS.map(([label, prompt]) => (
-            <button key={label} type="button" className="ai-chip" onClick={() => handleSendPrompt(prompt)}>
-              {label}
-            </button>
-          ))}
-        </div>
-
-        <form className="ai-input-wrap" onSubmit={handleSubmitChat}>
-          <input
-            type="text"
-            className="ai-input"
-            placeholder="Ask about a skill, project or availability…"
-            aria-label="Your question"
-            value={inputVal}
-            onChange={(e) => setInputVal(e.target.value)}
-          />
-          <button type="submit" className="ai-send-btn">
-            Ask
-          </button>
-        </form>
+        <button type="button" className="icon-btn" onClick={onClose} aria-label="Close Q&A">
+          <IconClose size={20} />
+        </button>
       </div>
-    </div>
+
+      <div className="chat" ref={chatBodyRef} role="log" aria-live="polite">
+        {messages.map((m, idx) => (
+          <div key={idx} className={`chat-msg is-${m.sender}`}>
+            <span className="visually-hidden">{m.sender === "user" ? "You:" : "Answer:"}</span>
+            <p>{m.text}</p>
+            {m.action && (
+              <a className="text-link" href={m.action.href} onClick={onClose}>
+                {m.action.label} <IconArrowRight size={15} />
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+
+      <div className="filters chat-topics" role="group" aria-label="Common questions">
+        {QUICK_QUESTIONS.map(([label, prompt]) => (
+          <button key={label} type="button" onClick={() => handleSendPrompt(prompt)}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <form className="chat-form" onSubmit={handleSubmitChat}>
+        <input
+          type="text"
+          placeholder="Skill, project or availability"
+          aria-label="Your question"
+          value={inputVal}
+          onChange={(e) => setInputVal(e.target.value)}
+        />
+        <button type="submit" className="btn btn-primary">
+          Ask
+        </button>
+      </form>
+    </Dialog>
   );
 }

@@ -1,8 +1,8 @@
 import { FAQ as ITEMS, PROFILE } from "@/data/portfolioData";
-import SectionHeading from "./SectionHeading";
+import { AssistantButton } from "./Shell";
 import { IconChat, IconChevronDown } from "./Icons";
 
-export default function FAQ({ onOpenAssistant }) {
+export default function FAQ() {
   const items = [
     ...ITEMS,
     PROFILE.noticePeriod && {
@@ -16,29 +16,25 @@ export default function FAQ({ onOpenAssistant }) {
   ].filter(Boolean);
 
   return (
-    <section id="faq" className="section" aria-labelledby="faq-title">
-      <div className="wrap faq-layout">
-        <SectionHeading
-          id="faq-title"
-          eyebrow="For recruiters"
-          title="Quick answers"
-          lead="The questions I usually get on a first call."
-        />
-        <div>
-          <div className="faq-list">
-            {items.map((item) => (
-              <details className="faq-item" key={item.q}>
-                <summary>
-                  <span>{item.q}</span>
-                  <IconChevronDown size={18} />
-                </summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-          <button type="button" className="text-link faq-more" onClick={onOpenAssistant}>
+    <section id="faq" className="section section-tint" aria-labelledby="faq-title">
+      <div className="wrap faq">
+        <div className="faq-head">
+          <h2 id="faq-title">Quick answers for recruiters</h2>
+          <p>The questions I usually get on a first call.</p>
+          <AssistantButton>
             <IconChat size={16} /> Ask about a specific project or skill
-          </button>
+          </AssistantButton>
+        </div>
+        <div className="faq-list">
+          {items.map((item, i) => (
+            <details key={item.q} open={i === 0}>
+              <summary>
+                {item.q}
+                <IconChevronDown size={18} />
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>
